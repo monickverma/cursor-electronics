@@ -278,7 +278,7 @@ body:has(.win[data-size='half']) .desk { visibility: hidden; }
 /* The desktop (page.tsx) is its own stacking context below the library (z-30).
    While a window covers the whole screen (full screen where the Fullscreen API is
    refused, or a dock where the library cannot sit beside it), lift the desktop so
-   the window covers the library's drawer and its button too. */
+   the window covers the library's drawer too. */
 body:has(.win[data-size='full']) .desk { z-index: 40; }
 @media (max-width: 1099px) {
   body:has(.win[data-size='half']) .desk { z-index: 40; }

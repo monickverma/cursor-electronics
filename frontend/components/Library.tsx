@@ -103,14 +103,9 @@ export default function Library({
     }
   }
 
-  if (!open) {
-    return (
-      <button type="button" onClick={onToggle} aria-label="Open the library" aria-expanded={false}
-              className="fixed left-0 top-[52px] z-30 min-h-[44px] px-3 bg-paper text-ink border-[1.5px] border-l-0 border-ink font-pixel text-xl">
-        LIBRARY
-      </button>
-    )
-  }
+  // Closed, it draws nothing: the button that opens it is in the page's header row
+  // (app/page.tsx). A tab fixed over the page covered the headline at phone width.
+  if (!open) return null
 
   return (
     <aside aria-label="Library" data-testid="library"

@@ -372,10 +372,20 @@ export default function Home() {
 
       <div className={`desk relative z-10 flex flex-col min-h-screen ${hasLibrary && libraryOpen ? 'lib-open min-[1100px]:pl-[288px]' : ''}`}>
         <header className="flex flex-wrap items-stretch justify-between gap-2 min-h-[44px]">
-          <span className={`flex items-center min-h-[44px] px-3.5 bg-paper text-ink font-pixel text-2xl tracking-wider ${
-            hasLibrary && libraryOpen ? 'min-[1100px]:invisible' : ''}`}>
-            CIRCUIT OS
-          </span>
+          <div className="flex items-stretch gap-2">
+            <span className={`flex items-center min-h-[44px] px-3.5 bg-paper text-ink font-pixel text-2xl tracking-wider ${
+              hasLibrary && libraryOpen ? 'min-[1100px]:invisible' : ''}`}>
+              CIRCUIT OS
+            </span>
+            {/* In the header row, not fixed over the page: at phone width a fixed tab
+                covered the headline (2026-11-28). */}
+            {hasLibrary && !libraryOpen && (
+              <button type="button" onClick={toggleLibrary} aria-label="Open the library" aria-expanded={false}
+                      className="flex items-center min-h-[44px] px-3 bg-paper text-ink border-[1.5px] border-ink font-pixel text-xl hover:bg-ink hover:text-paper hover:border-paper">
+                LIBRARY
+              </button>
+            )}
+          </div>
           {DEMO_MODE && (
             <span className="flex items-center min-h-[44px] px-3.5 border-[1.5px] border-paper text-paper text-xs">
               Demo mode — recorded results
